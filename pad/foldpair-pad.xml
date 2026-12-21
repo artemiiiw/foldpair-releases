@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XML_DIZ_INFO>
+  <MASTER_PAD_VERSION_INFO>
+    <MASTER_PAD_VERSION>3.11</MASTER_PAD_VERSION>
+    <MASTER_PAD_EDITOR>Foldpair Release Packaging</MASTER_PAD_EDITOR>
+    <MASTER_PAD_INFO>Portable Application Description (PAD) for Foldpair 0.2.928</MASTER_PAD_INFO>
+  </MASTER_PAD_VERSION_INFO>
+  <Company_Info>
+    <Company_Name>Foldpair</Company_Name>
+    <Country>United States</Country>
+    <Company_WebSite_URL>https://foldpair.com</Company_WebSite_URL>
+    <Contact_Info>
+      <Author_First_Name>Artem</Author_First_Name>
+      <Author_Last_Name>Bocharov</Author_Last_Name>
+      <Author_Email>support@foldpair.com</Author_Email>
+      <Contact_First_Name>Artem</Contact_First_Name>
+      <Contact_Last_Name>Bocharov</Contact_Last_Name>
+      <Contact_Email>support@foldpair.com</Contact_Email>
+    </Contact_Info>
+    <Support_Info>
+      <Sales_Email>support@foldpair.com</Sales_Email>
+      <Support_Email>support@foldpair.com</Support_Email>
+      <General_Email>support@foldpair.com</General_Email>
+    </Support_Info>
+  </Company_Info>
+  <Program_Info>
+    <Program_Name>Foldpair</Program_Name>
+    <Program_Version>0.2.928</Program_Version>
+    <Program_Release_Month>12</Program_Release_Month>
+    <Program_Release_Day>16</Program_Release_Day>
+    <Program_Release_Year>2026</Program_Release_Year>
+    <Program_Cost_Dollars>0.00</Program_Cost_Dollars>
+    <Program_Type>Freeware</Program_Type>
+    <Program_Release_Status>Beta</Program_Release_Status>
+    <Program_Install_Support>Install and Uninstall</Program_Install_Support>
+    <Program_OS_Support>Win10,Win11,Mac OS X,Linux</Program_OS_Support>
+    <Program_Language>English,ChineseSimplified,German,Spanish,French,Italian,Japanese,Korean,Portuguese,Russian</Program_Language>
+    <File_Info>
+      <File_Size_Bytes>99360233</File_Size_Bytes>
+      <File_Size_K>97031</File_Size_K>
+      <File_Size_MB>94.76</File_Size_MB>
+    </File_Info>
+    <Expire_Info>
+      <Has_Expire_Info>N</Has_Expire_Info>
+    </Expire_Info>
+    <Program_Category_Class>Network &amp; Internet::File Sharing/Peer to Peer</Program_Category_Class>
+    <Program_System_Requirements>Windows 10 or Windows 11 (64-bit x64), 250 MB free disk space, outbound HTTPS internet access</Program_System_Requirements>
+  </Program_Info>
+  <Program_Descriptions>
+    <English>
+      <Keywords>folder sync, clipboard sync, cross-platform file transfer, AES-256-GCM encryption, AirDrop alternative Windows Mac, sync across VPN CGNAT</Keywords>
+      <Char_Desc_45>Cross-network folder and clipboard sync</Char_Desc_45>
+      <Char_Desc_80>Sync folders and clipboards across Windows, Mac and Linux without cloud drives</Char_Desc_80>
+      <Char_Desc_250>Sync selected folders and desktop clipboards (text and images) between Windows, macOS and Linux across separate Wi-Fi networks, CGNAT and VPNs via an authenticated temporary HTTPS relay with on-device AES-256-GCM encryption.</Char_Desc_250>
+      <Char_Desc_450>Foldpair syncs selected folders and desktop clipboards (text and images) between Windows, macOS and Linux computers across different networks, CGNAT and VPNs, and sends one-off files to and from Android. Transfers use outbound HTTPS through an authenticated temporary relay that deletes data after delivery confirmation or retention expiry (24h on Free). Clipboard items, share links and encrypted folders use on-device AES-256-GCM.</Char_Desc_450>
+      <Char_Desc_2000>Foldpair keeps selected folders and the desktop clipboard (text and images, including Win+Shift+S screenshots) synchronized between Windows, macOS and Linux computers even when devices sit on separate Wi-Fi networks, mobile hotspots, carrier-grade NAT or an active VPN. An Android 8.0+ beta app handles one-off file transfers up to 1 GiB per file (2 to 100 files per batch).
+
+Foldpair is not a cloud storage drive. Every device connects over outbound HTTPS (TCP 443) to an authenticated temporary relay with zero port forwarding. The relay deletes its buffered copy once every participating device confirms delivery or when the plan retention window expires (24 hours on the $0 Free plan), whichever comes first.
+
+Security and delta uploads:
+- On-device AES-256-GCM encryption protects clipboard items, one-off Send batches, browser share links (#fragment key stays client-side, though the decrypting page is served by the relay) and end-to-end encrypted folders; decryption keys remain on user devices. The relay sees file names and sizes, not encrypted payloads.
+- Plaintext folders upload FastRsync binary deltas for edited files of 256 KiB or more when the delta is under 50%. End-to-end encrypted folders upload only changed 64 KiB encrypted frames (TBE1 version 2) without giving the relay a key when all folder devices run 0.2.894+, were online in the past two days, no iPhone is in the folder, and the sender holds the previous version (the relay then sees changed 64 KiB region indices and a lineage ID).
+- Opens straight into a working folder with no sign-in wall. Shared folders enforce Owner, Editor and Reader roles on the server, while clipboard sync stays strictly between your own computers. Free $0 plan covers 2 devices, 1.5 GiB in-flight buffer, 24h retention and 10 one-off sends/day.</Char_Desc_2000>
+    </English>
+  </Program_Descriptions>
+  <Web_Info>
+    <Application_URLs>
+      <Application_Info_URL>https://foldpair.com/</Application_Info_URL>
+      <Application_Order_URL>https://foldpair.com/pricing</Application_Order_URL>
+      <Application_Screenshot_URL>https://raw.githubusercontent.com/artemiiiw/foldpair-releases/main/assets/03-folder-sync.png</Application_Screenshot_URL>
+      <Application_Icon_URL>https://raw.githubusercontent.com/artemiiiw/foldpair-releases/main/assets/foldpair-logo-512x512.png</Application_Icon_URL>
+      <Application_XML_File_URL>https://raw.githubusercontent.com/artemiiiw/foldpair-releases/main/foldpair-0.2.928-pad.xml</Application_XML_File_URL>
+    </Application_URLs>
+    <Download_URLs>
+      <Primary_Download_URL>https://foldpair.com/downloads/Foldpair-Setup-0.2.928-win-x64.exe</Primary_Download_URL>
+      <Secondary_Download_URL>https://github.com/artemiiiw/foldpair-releases/releases/download/v0.2.928/Foldpair-Setup-0.2.928-win-x64.exe</Secondary_Download_URL>
+    </Download_URLs>
+  </Web_Info>
+  <Permissions>
+    <Distribution_Permissions>Foldpair grants software directories permission to list Foldpair and link to or mirror the unmodified official installer binary for free evaluation.</Distribution_Permissions>
+    <EULA>Proprietary Freemium Software. Free tier ($0) covers 2 devices. Full terms at https://foldpair.com/</EULA>
+  </Permissions>
+</XML_DIZ_INFO>

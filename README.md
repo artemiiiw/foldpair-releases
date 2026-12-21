@@ -22,9 +22,10 @@ This repository publishes the official installers only. The source code is propr
 | | |
 |---|---|
 | **Folder pairing** | Pick folders on two or more computers and keep them identical, two-way. Changes made while a computer is asleep wait on the relay (encrypted when the folder is) and arrive when it is back online, within the plan's retention period (24 hours on Free). |
-| **Shared clipboard** | Copy text or an image on one of your computers and paste it on another. This works between your own desktop computers only. Each device has its own switch, and people you share folders with never receive your clipboard. |
-| **Send and share links** | Send a file or a batch of 2 to 100 files to one of your devices or to a contact, or create a link whose key stays in the part after `#`, so the recipient's browser decrypts the file locally. The page that decrypts it is served by the relay; for the strongest guarantee, use Send or an encrypted folder. |
-| **Android** | The Android 8.0+ beta app sends and receives one-off files (inbox and outbox). It does not sync folders or the clipboard. |
+| **Shared clipboard** | Copy formatted text (HTML/RTF styling, up to 1 MiB) or a PNG screenshot/image (up to 8 MiB) on one of your computers and paste it on another (`Ctrl+C` on Windows, `Cmd+V` on Mac). Desktop auto-sync works strictly between your own computers (Android also supports foreground clipboard exchange and local biometric/PIN Protected Saved Clips); each device has its own switch, and people you share folders with never receive your clipboard. |
+| **Send and share links** | Send a file or a batch of 2 to 100 files (up to 1 GiB/file, 2 GiB/batch to contacts, 5 GiB/batch across own devices) or create an expiring revocable link whose key stays after `#`, so the recipient's browser decrypts the file locally. The page that decrypts it is served by the relay; for the strongest guarantee, use Send or an encrypted folder. |
+| **Android (8.0+ beta)** | One-off inbox/outbox `Send` transfers, foreground clipboard exchange, local Android Keystore biometric/PIN Protected Saved Clips, and Phone-to-PC Remote Browse (Pro/Team). Continuous folder pairing is desktop-only (no Android folder sync yet). |
+| **Linux VPS & SSH** | Supports headless Linux VPS server folders (popular for sandboxing `Claude Code` / `Codex` workspaces cleanly on a remote server), plus a built-in SSH tunnel over relay and Encrypted Remote Desktop Bridge. |
 | **Works across networks** | Devices only make outbound HTTPS connections, so different Wi-Fi networks, mobile hotspots, CGNAT and an existing VPN need no port forwarding. |
 | **Delta sync** | In folders without end-to-end encryption, a changed file of 256 KiB or more is sent as a FastRsync delta when the delta is under 50% of the file. Encrypted folders can send only the changed 64 KiB encrypted frames (TBE1 version 2); see [Encrypted deltas](#encrypted-deltas) for the conditions. |
 | **No sign-in wall** | The desktop app opens straight into a working folder and a Launchpad, with no sign-in screen first. From there you can create an encrypted share link or pair a second device by QR code or short code. |
@@ -65,7 +66,12 @@ The download page picks the right file for your system: **[foldpair.com/download
 | macOS, Apple Silicon | `Foldpair-<version>-osx-arm64.dmg` |
 | macOS, Intel | `Foldpair-<version>-osx-x64.dmg` |
 | Linux x64 / arm64 | `foldpair_<version>_amd64.deb`, `foldpair_<version>_arm64.deb`, or the `.tar.gz` archives |
-| Android 8.0+ (beta, one-off file transfer) | `Foldpair-<version>-android.apk` |
+| Android 8.0+ (beta: Send, clipboard, Protected Clips, Pro Remote Browse) | `Foldpair-<version>-android.apk` ([1-click install with Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.foldpair.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fartemiiiw%2Ffoldpair-releases%22%2C%22author%22%3A%22Foldpair%22%2C%22name%22%3A%22Foldpair%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Atrue%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22Foldpair-%5B0-9.%5D%2B-android%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D)) |
+
+Quick terminal installer for macOS & Linux:
+```bash
+curl -fsSL https://foldpair.com/get.sh | sh
+```
 
 iOS is coming soon; there is no public iOS release yet.
 
@@ -80,13 +86,16 @@ curl -s "https://foldpair.com/update/check?platform=win-x64&version=0.0.0"
 
 ## Plans
 
-| Plan | Devices | Relay buffer (in flight) | Relay retention | One-off sends |
-|---|---|---|---|---|
-| Free ($0) | 2 | 1.5 GiB | 24 hours | 10 per day |
-| Pro | 5 | 10 GiB | 7 days | no daily limit |
-| Team | 10 | 30 GiB | 30 days | no daily limit |
+| Plan | Price | Own devices / account | Relay buffer (in flight) | Relay retention | Managed members & collaboration |
+|---|---|---|---|---|---|
+| **Free** | **$0 forever** (no card) | `2` | `1.5 GiB` | `24 hours` | `10` daily sends, up to `2` external folder collaborators |
+| **Pro** | **`$4.99/mo`** or **`$39.99/yr`** *(save 33%)* | `5` | `10 GiB` | `7 days` | Unlimited sends, `5` external collaborators, **Phone-to-PC Remote Browse**, `90-day` local version history |
+| **Team 10** | **`$29/mo`** or **`$290/yr`** | Up to `10` / user | `30 GiB` | `30 days` | **Up to `10` managed team members** (incl. owner), `Owner/Editor/Reader` roles, Remote Browse |
+| **Team 20** | **`$59/mo`** or **`$590/yr`** | Up to `10` / user | `30 GiB` | `30 days` | **Up to `20` managed team members** (incl. owner), centralized folder access |
+| **Team 30** | **`$89/mo`** or **`$890/yr`** | Up to `10` / user | `30 GiB` | `30 days` | **Up to `30` managed team members** (incl. owner), centralized folder access |
+| **Team 30+ / Enterprise** | Custom | Custom | Custom | Custom | `30+` seats & **Self-Hosted Relay** pilots ([foldpair.com/enterprise](https://foldpair.com/enterprise/)) |
 
-No credit card is needed to download. The relay accepts files up to 1 GiB each; in an encrypted folder the original file must be slightly smaller than 1 GiB because the encrypted upload carries a small envelope. See [foldpair.com/pricing](https://foldpair.com/pricing).
+No credit card is needed to download, and there is no login wall on first launch. Plans summary: **Free (`$0`)**, **Pro (`$4.99/mo` or `$39.99/yr`)**, and **Team `10 / 20 / 30` (`$29 / $59 / $89 per mo` or `$290 / $590 / $890 per yr` for `10, 20, or 30` people)**, plus custom `30+` / Self-Hosted Relay. The relay accepts files up to 1 GiB each; in an encrypted folder the original file must be slightly smaller than 1 GiB because the encrypted upload carries a small envelope. See [foldpair.com/pricing](https://foldpair.com/pricing). (First 1,000 early accounts also see the `$99` one-time Founder's Lifetime Pro offer on site.)
 
 For a new setup, check the first transfer with a small test file and keep a separate backup of irreplaceable data.
 

@@ -1,0 +1,19 @@
+{
+    "configs": [
+        {
+            "id": "com.foldpair.app",
+            "url": "https://github.com/artemiiiw/foldpair-releases",
+            "author": "Foldpair",
+            "name": "Foldpair",
+            "additionalSettings": "{\"includePrereleases\":true,\"apkFilterRegEx\":\"Foldpair-[0-9.]+-android\\\\.apk$\"}"
+        }
+    ],
+    "icon": "https://raw.githubusercontent.com/artemiiiw/foldpair-releases/main/assets/foldpair-logo-512x512.png",
+    "categories": [
+        "file_sharing",
+        "utilities"
+    ],
+    "description": {
+        "en": "Send and receive one-off encrypted file batches (up to 1 GiB per file) between Android and Windows, macOS or Linux computers across different networks without cloud storage."
+    }
+}
